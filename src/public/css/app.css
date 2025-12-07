@@ -168,3 +168,24 @@ html {
   border-radius: 10px; /* border radius minus padding */
   padding: 1rem;
 }
+
+#overlay-gallery {
+  overflow-x: scroll; /* only horizontal */
+  overflow-y: hidden;
+}
+
+*::-webkit-scrollbar {
+  height: 14px; /* set height for horizontal scrollbar */
+  width: 14px; /* set height for horizontal scrollbar */
+}
+
+*::-webkit-scrollbar-thumb {
+  background: gray;
+  border-radius: 15px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 4px solid rgba(255, 0, 0, 0);
+  background-clip: padding-box;
+  background-color: #878787;
+}
