@@ -1,0 +1,5 @@
+.env
+node_modules/
+.DS_Store
+src/public/uploads/pictures/*
+!src/public/uploads/pictures/.gitkeep

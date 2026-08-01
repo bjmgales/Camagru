@@ -69,6 +69,14 @@ function sql_select(string $table, array $data, ?string $toSelect = '*', ?string
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function sql_query(string $sql, array $params = [])
+{
+    $pdo = getPDO();
+    $query = $pdo->prepare($sql);
+    $query->execute($params);
+    return $query;
+}
+
 function sql_delete(string $table, array $data, ?string $condition = "OR")
 {
     $pdo = getPDO();

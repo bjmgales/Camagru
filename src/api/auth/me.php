@@ -1,16 +1,13 @@
 <?php
 require_once __DIR__ . "/../../bootstrap.php";
 
-
-header('Content-type: application/json');
-
-if (isset($_SESSION[USERNAME])) {
+if (isset($_SESSION[USER_ID])) {
     success_response([
         AUTHENTICATED => true,
         EMAIL => $_SESSION[EMAIL],
-        USERNAME => $_SESSION[USERNAME]
+        USERNAME => $_SESSION[USERNAME],
+        'csrf' => csrf_token()
     ]);
 } else {
-    error_response(500, false);
-    error_log('failure');
-};
+    error_response(401, NOT_AUTHENTICATED);
+}

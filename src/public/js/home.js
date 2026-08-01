@@ -2,35 +2,25 @@ import { USERNAME } from './const/const.js';
 import { fetchMe } from './fetchService/api.js';
 import { fetchOverlays } from './overlays.js';
 import { getCamAccess } from './permission/permission.js';
-import { fillInnerHtml } from './utils.js';
+import { loadThumbnails } from './thumbnails.js';
+import { setMessage } from './utils.js';
 
 const welcomeUser = async () => {
   try {
     const userData = await fetchMe();
     const usernameSpan = document.querySelector('#username-span');
-    console.log(usernameSpan);
-    fillInnerHtml(usernameSpan, `${userData[USERNAME]}`);
+    setMessage(usernameSpan, `${userData[USERNAME]}`);
     getCamAccess();
     fetchOverlays();
+    loadThumbnails();
   } catch {
-    window.location.href = '/';
+    window.location.replace('/login?not-connected=true');
   }
 };
 
-const cameraMode = () => {
-  camBtn.classList.add('selected');
-  galleryBtn.classList.remove('selected');
-};
-
-const galleryMode = () => {
-  galleryBtn.classList.add('selected');
-  camBtn.classList.remove('selected');
-};
-
-const camBtn = document.querySelector('.galleryBtn');
-const galleryBtn = document.querySelector('.cameraBtn');
-
-camBtn.addEventListener('click', cameraMode);
-galleryBtn.addEventListener('click', galleryMode);
+const galleryBtn = document.querySelector('.galleryBtn');
+galleryBtn.addEventListener('click', () => {
+  window.location.href = '/gallery';
+});
 
 welcomeUser();

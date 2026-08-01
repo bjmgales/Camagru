@@ -2,26 +2,21 @@
 require_once __DIR__ . "/../../bootstrap.php";
 require_once __DIR__ . "/../../controllers/UserController.php";
 
-header("Content-Type: application/json");
+require_method('POST');
+require_csrf();
 
-$input = file_get_contents("php://input");
-$data = json_decode($input, true);
-
-if (!$data) {
-    error_response(400, "Invalid JSON.");
-}
+$data = read_json_body();
 
 $username = $data['username'] ?? null;
 $email = $data['email'] ?? null;
 $password = $data['password'] ?? null;
 
-if (!$username || !$password || !$email) {
-    error_response(420, "Missing ressources to create user.");
+if (!is_string($username) || !is_string($password) || !is_string($email) || !$username || !$password || !$email) {
+    error_response(400, INVALID_REQUEST);
+    exit;
 }
 
 $user = new User($email, $password, $username);
 $userController = new UserController($user);
 
-$response = $userController->register();
-echo $response;
-exit;
+$userController->register();

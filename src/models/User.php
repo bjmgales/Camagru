@@ -9,7 +9,7 @@ class User
     private string $_email;
     private string $_password;
 
-    public function __construct(string $email, string $password, ?string $username = null,)
+    public function __construct(string $email, string $password, ?string $username = null)
     {
         $this->_username = $username;
         $this->_email    = $email;
@@ -18,31 +18,20 @@ class User
 
     public function save()
     {
-        try {
-            sql_insert(USER_TABLE, [USERNAME => $this->_username, EMAIL => $this->_email, PASSWORD_HASH => password_hash($this->_password, PASSWORD_BCRYPT)]);
+        sql_insert(USER_TABLE, [USERNAME => $this->_username, EMAIL => $this->_email, PASSWORD_HASH => password_hash($this->_password, PASSWORD_BCRYPT)]);
 
-            $token_hash = send_verification_email($this->_username, $this->_email);
-            $now = date('Y-m-d H:i:s', time());
-            $expires_at = date('Y-m-d H:i:s', time() + 30 * 60);
-            sql_update(USER_TABLE, [TOKEN_HASH => $token_hash, TOKEN_CREATION_TIME => $now, TOKEN_EXPIRES_AT => $expires_at], EMAIL, $this->_email);
-        } catch (Error $err) {
-            throw new Error($err);
-        }
+        $token_hash = send_verification_email($this->_username, $this->_email);
+        $now = date('Y-m-d H:i:s', time());
+        $expires_at = date('Y-m-d H:i:s', time() + 30 * 60);
+        sql_update(USER_TABLE, [TOKEN_HASH => $token_hash, TOKEN_CREATION_TIME => $now, TOKEN_EXPIRES_AT => $expires_at], EMAIL, $this->_email);
     }
 
+    // The login identifier may be an email or a username: match either.
     public function retrieve_from_db()
     {
-        try {
-            $result = sql_select(USER_TABLE, [EMAIL => $this->_email]);
-            return $result;
-        } catch (Error $e) {
-            try {
-                $result = sql_select(USER_TABLE, [USERNAME => $this->_username]);
-            } catch (Error $e) {
-                return $e;
-            }
-        }
+        return sql_select(USER_TABLE, [EMAIL => $this->_email, USERNAME => $this->_username], '*', 'OR');
     }
+
     public function exists()
     {
         return sql_exists(USER_TABLE, [USERNAME => $this->_username, EMAIL => $this->_email]);

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+
+    <title>Camagru | Reset password</title>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <header class="flex justify-center">
+      <a href="/login"><img class="w-32 mt-3" alt="Camagru" src="img/logo.png" /></a>
+    </header>
+    <main class="flex-1 flex justify-center items-center py-8">
+      <div class="max-w-fit flex flex-col gap-2 bg-gray-900 p-12 border-2 border-gray-500 rounded-2xl">
+        <form id="resetForm">
+          <h2 class="relative -top-7 -left-7">New password</h2>
+          <label
+            >new password
+            <input class="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" />
+          </label>
+          <label
+            >confirm password
+            <input class="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="72" />
+          </label>
+          <span class="message text-sm max-w-36"></span>
+          <button class="submit mt-2 gradient-btn"><span>update password</span></button>
+        </form>
+      </div>
+    </main>
+    <footer class="text-center text-sm text-gray-400 py-4">
+      <span>Camagru — a 42 web project</span>
+    </footer>
+    <script type="module" src="/js/reset.js"></script>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html class="h-full">
   <head>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/css/output.css" />
     <link rel="stylesheet" href="/css/app.css" />
@@ -8,82 +9,107 @@
 
     <title>Camagru | Home</title>
   </head>
-  <body style="display: none" class="flex flex-col">
-    <main class="flex-1">
-      <header
-        class="flex flex-row justify-between items-center sticky top-0 z-10 h-30 md:h-auto"
-        style="background-color: #1b2132"
-      >
-        <img src="./img/logo.png" class="relative w-20 left-2 hidden md:block" />
-        <nav class="absolute md:static left-1/2 -translate-x-1/2 md:translate-none flex gap-5 md:gap-10 mr-10 md:mr-0">
-          <button class="ul-btn cameraBtn selected cursor-pointer">
-            <img src="./img/cam.svg" class="w-[50px] md:w-auto" />
-            <hr style="color: white" />
-          </button>
-          <button class="ul-btn galleryBtn cursor-pointer">
-            <img src="./img/gallery.svg" class="w-[50px] md:w-auto" />
-            <hr style="color: white" />
-          </button>
-        </nav>
-        <div class="relative right-2.5 min-w-8 items-center flex flex-col md:flex md:flex-row md:gap-4 ml-auto md:ml-0">
-          <span id="username-span" class="text-xs"></span>
-          <button class="logoutButton gradient-btn-theme w-[50px] md:w-auto">
-            <img src="./img/logout.svg" />
-          </button>
-        </div>
-      </header>
-      <div
-        id="main-content"
-        class="flex flex-col justify-center items-center gap-y-[8px] mt-[500px] md:flex-row top-100 -translate-y-1/2 left-1/10 w-[100%] gap-x-[20px]"
-      >
-        <div id="webcam-container" class="gap-y-[10px] flex-col items-center hidden bordered">
-          <div id="webcam-div" class="border-4">
-            <video id="video-element" autoplay="true"></video>
-          </div>
-          <button class="hover:opacity-80 active:opacity-100" id="take-snapshot">
-            <img src="./img/cam2.svg" class="w-[50px]" />
-          </button>
-        </div>
-        <div
-          id="upload-container"
-          class="gap-y-[10px] flex-col items-center hidden w-[500px] h-[440px] justify-center bordered"
-        >
-          <div class="flex flex-col justify-center items-center w-[495px] h-[435px] gap-y-[30px]">
-            <div class="flex flex-col items-center">
-              <img src="./img/NoWebcam.svg" />
-              <span class="text-sm text-center" style="color: gray"
-                >Webcam not detected.<br />
-                Please check hardware and permissions.</span
-              >
-            </div>
-            <hr class="w-[80%]" style="color: gray" />
-            <div id="upload-div" class="flex flex-col items-center w-[80%] cursor-pointer hover:opacity-65">
-              <img src="./img/upload.svg" />
-              <span class="text-sm text-center" style="color: gray">Upload image</span>
-            </div>
-          </div>
-        </div>
-        <div
-          id="snapshot-container"
-          class="gap-y-[10px] flex-col items-center hidden w-[500px] h-[440px] justify-center bordered"
-        >
-          <div class="flex flex-col justify-center items-center w-[495px] h-[435px] gap-y-[30px]"></div>
-          <div id="picture-decision" class="flex gap-x-[20px] mt-[20px] bg-transparent! items-center justify-center">
-            <button id="delete-picture"><img src="./img/cross.svg" /></button>
-            <div class="h-[30px] border-l border-gray-300"></div>
-            <button id="keep-picture" disabled><img src="./img/check.svg" /></button>
-          </div>
-        </div>
-        <div class="h-[440px] bordered">
-          <div class="h-[435px] overflow-y-scroll w-[495px] flex justify-center items-baseline md:w-auto  md:block">
-            <div id="overlay-gallery" class="flex flex-wrap gap-[12px]"></div>
-          </div>
-        </div>
+  <body style="display: none" class="flex flex-col min-h-screen">
+    <header
+      class="flex flex-row justify-between items-center sticky top-0 z-10 h-30 md:h-auto"
+      style="background-color: #1b2132"
+    >
+      <a href="/home"><img src="./img/logo.png" class="relative w-20 left-2 hidden md:block" /></a>
+      <nav class="absolute md:static left-1/2 -translate-x-1/2 md:translate-none flex gap-5 md:gap-10 mr-10 md:mr-0">
+        <button class="ul-btn cameraBtn selected cursor-pointer" title="Editing">
+          <img src="./img/cam.svg" class="w-[50px] md:w-auto" />
+          <hr style="color: white" />
+        </button>
+        <button class="ul-btn galleryBtn cursor-pointer" title="Gallery">
+          <img src="./img/gallery.svg" class="w-[50px] md:w-auto" />
+          <hr style="color: white" />
+        </button>
+      </nav>
+      <div class="relative right-2.5 min-w-8 items-center flex flex-col md:flex md:flex-row md:gap-4 ml-auto md:ml-0">
+        <a id="username-span" href="/settings" title="Account settings" class="text-xs hover:underline"></a>
+        <button class="logoutButton gradient-btn-theme w-[50px] md:w-auto" title="Logout">
+          <img src="./img/logout.svg" />
+        </button>
       </div>
+    </header>
+    <main class="flex-1 flex flex-col lg:flex-row justify-center items-center lg:items-start gap-[20px] py-8 px-4">
+      <section class="flex flex-col items-center gap-y-[20px] w-full lg:w-auto min-w-0">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-[20px] w-full justify-center">
+          <div id="webcam-container" class="gap-y-[10px] flex-col items-center hidden bordered">
+            <div id="webcam-div" class="relative">
+              <video id="video-element" autoplay="true" playsinline="true"></video>
+              <img id="overlay-preview" class="absolute inset-0 w-full h-full object-contain pointer-events-none hidden" />
+            </div>
+            <div class="flex items-center justify-center gap-x-[20px]">
+              <button class="hover:opacity-80 active:opacity-100 disabled:opacity-30" id="take-snapshot" disabled>
+                <img src="./img/cam2.svg" class="w-[50px]" />
+              </button>
+              <div class="h-[30px] border-l border-gray-300"></div>
+              <button class="hover:opacity-80 active:opacity-100 disabled:opacity-30" id="upload-alt" disabled>
+                <img src="./img/upload.svg" class="w-[40px]" />
+              </button>
+            </div>
+            <span id="capture-hint" class="text-xs text-center" style="color: gray"
+              >Select an overlay to enable capture &amp; upload.</span
+            >
+          </div>
+          <div
+            id="upload-container"
+            class="gap-y-[10px] flex-col items-center hidden w-full max-w-[500px] h-[440px] justify-center bordered"
+          >
+            <div class="flex flex-col justify-center items-center w-full h-[435px] gap-y-[30px]">
+              <div class="flex flex-col items-center">
+                <img src="./img/NoWebcam.svg" />
+                <span class="text-sm text-center" style="color: gray"
+                  >Webcam not detected.<br />
+                  Please check hardware and permissions.</span
+                >
+              </div>
+              <hr class="w-[80%]" style="color: gray" />
+              <div id="upload-div" class="flex flex-col items-center w-[80%] cursor-pointer hover:opacity-65">
+                <img src="./img/upload.svg" />
+                <span class="text-sm text-center" style="color: gray">Upload image</span>
+                <span id="upload-hint" class="text-xs text-center" style="color: gray"
+                  >Select an overlay first.</span
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            id="snapshot-container"
+            class="gap-y-[10px] flex-col items-center hidden w-full max-w-[500px] justify-center bordered"
+          >
+            <div id="snapshot-preview" class="relative flex flex-col justify-center items-center"></div>
+            <div id="picture-decision" class="flex gap-x-[20px] mt-[10px] bg-transparent! items-center justify-center">
+              <button id="delete-picture" title="Discard"><img src="./img/cross.svg" /></button>
+              <div class="h-[30px] border-l border-gray-300"></div>
+              <button id="keep-picture" title="Save" class="disabled:opacity-30" disabled>
+                <img src="./img/check.svg" />
+              </button>
+            </div>
+            <span id="save-message" class="text-xs text-center bg-transparent! p-0!"></span>
+          </div>
+        </div>
+        <div class="bordered w-full">
+          <div class="overflow-x-auto">
+            <span class="text-sm" style="color: gray">Pick an overlay</span>
+            <div id="overlay-gallery" class="flex flex-nowrap gap-[12px] mt-2"></div>
+          </div>
+        </div>
+      </section>
+      <aside class="h-[560px] bordered w-full lg:w-auto">
+        <div class="h-full w-full lg:w-[240px] overflow-y-auto">
+          <span class="text-sm" style="color: gray">Your pictures</span>
+          <div id="thumbnails" class="flex flex-col gap-[12px] mt-2"></div>
+        </div>
+      </aside>
     </main>
+    <footer class="text-center text-sm text-gray-400 py-4">
+      <span>Camagru — a 42 web project</span>
+    </footer>
     <script type="module" src="js/home.js"></script>
     <script type="module" src="js/fetchService/logout.js"></script>
     <script type="module" src="js/picture.js"></script>
-    <input type="file" id="file-input" accept="image/*" class="hidden" />
+    <input type="file" id="file-input" accept="image/png, image/jpeg" class="hidden" />
   </body>
 </html>

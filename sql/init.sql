@@ -1,33 +1,35 @@
----------------------- USERS -----------------------
+-- ---------------------- USERS -----------------------
 CREATE TABLE IF NOT EXISTS users (
     id                      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     username                VARCHAR(22) NOT NULL UNIQUE,
     email                   VARCHAR(100) NOT NULL UNIQUE,
     password_hash           VARCHAR(255) NOT NULL,
     created_at              TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    token_hash              VARCHAR(255),
-    token_creation_time     TIMESTAMP,
-    token_expires_at        TIMESTAMP,
-    is_verified             TINYINT(1) NOT NULL DEFAULT 0
+    token_hash              VARCHAR(255) NULL DEFAULT NULL,
+    token_creation_time     TIMESTAMP NULL DEFAULT NULL,
+    token_expires_at        TIMESTAMP NULL DEFAULT NULL,
+    reset_token_hash        VARCHAR(255) NULL DEFAULT NULL,
+    reset_token_expires_at  TIMESTAMP NULL DEFAULT NULL,
+    is_verified             TINYINT(1) NOT NULL DEFAULT 0,
+    notify_on_comment       TINYINT(1) NOT NULL DEFAULT 1
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
----------------------- IMAGES -----------------------
+-- ---------------------- IMAGES -----------------------
 CREATE TABLE IF NOT EXISTS images (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    is_default      TINYINT(1) NOT NULL DEFAULT 0,
     user_id         INT UNSIGNED NOT NULL,
-    file_path       VARCHAR(255),
+    file_path       VARCHAR(255) NOT NULL,
     created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
----------------------- OVERLAYS -----------------------
+-- ---------------------- OVERLAYS -----------------------
 CREATE TABLE IF NOT EXISTS overlays (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     is_default      TINYINT(1) NOT NULL DEFAULT 0,
     user_id         INT UNSIGNED,
-    file_path       VARCHAR(255),
+    file_path       VARCHAR(255) NOT NULL,
     created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -37,7 +39,7 @@ CREATE TABLE IF NOT EXISTS overlays (
     )
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
----------------------- COMMENTS -----------------------
+-- ---------------------- COMMENTS -----------------------
 CREATE TABLE IF NOT EXISTS comments (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id         INT UNSIGNED,
@@ -48,7 +50,8 @@ CREATE TABLE IF NOT EXISTS comments (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
----------------------- LIKES -----------------------
+-- ---------------------- LIKES -----------------------
+-- CHARSET==Emoji support, COLLATE==Case insensitive (user = USer)
 CREATE TABLE IF NOT EXISTS likes (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id         INT UNSIGNED NOT NULL,
@@ -57,19 +60,16 @@ CREATE TABLE IF NOT EXISTS likes (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (image_id) REFERENCES images(id) ON DELETE CASCADE
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
--- CHARSET==Emoji support, COLLATE==Case insenstivie (user = USer)
 
-
----------------------- JOBS -----------------------
-
-CREATE EVENT cleanup_tokens
-ON SCHEDULE EVERY 0.5 HOUR
+-- ---------------------- JOBS -----------------------
+-- Remove accounts whose verification link expired without being used.
+CREATE EVENT IF NOT EXISTS cleanup_tokens
+ON SCHEDULE EVERY 30 MINUTE
 DO
-    DELETE FROM USERS WHERE token_expires_at < NOW()
----------------------- TEMPLATES -----------------------
+    DELETE FROM users WHERE is_verified = 0 AND token_expires_at < NOW();
 
+-- ---------------------- TEMPLATES -----------------------
 INSERT INTO overlays (file_path, is_default) VALUES
-('upload/overlays/defaults/elie.png', 1),
-('upload/overlays/defaults/franck.png', 1),
-('upload/overlays/defaults/manu.png', 1);
-
+('/uploads/overlays/defaults/elie.png', 1),
+('/uploads/overlays/defaults/franck.png', 1),
+('/uploads/overlays/defaults/manu.png', 1);

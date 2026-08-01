@@ -1,12 +1,9 @@
-import { NOT_CONNECTED, SUCCESS } from './const/const.js';
+import { SUCCESS } from './const/const.js';
 import { messages } from './const/message.js';
 import { apiRequest, fetchMe } from './fetchService/api.js';
-import { useSplashScreen } from './global/splashScreen.js';
-import { fillInnerHtml } from './utils.js';
+import { setMessage } from './utils.js';
 
-
-  const params = new URLSearchParams(window.location.search);
-
+const params = new URLSearchParams(window.location.search);
 
 const login = async () => {
   const { userID, password, messageSpan } = loginCredentials;
@@ -17,31 +14,41 @@ const login = async () => {
     });
     if (data[SUCCESS]) window.location.href = '/home';
   } catch (err) {
-    if (messages[err.details?.['error']]) {
-      fillInnerHtml(messageSpan, messages[err.details['error']], 'red');
-    }
+    const key = err.details?.['error'];
+    setMessage(messageSpan, messages[key] ?? messages.ERROR, 'red');
   }
 };
 
 const signUp = async () => {
   const { email, password, messageSpan, username, confirmPassword } = signupCredentials;
   if (password?.value != confirmPassword?.value) {
-    fillInnerHtml(messageSpan, messages['PASSWORD_MISMATCH'], 'red');
+    setMessage(messageSpan, messages['PASSWORD_MISMATCH'], 'red');
     return;
   }
 
   try {
-    console.log('before');
     const data = await apiRequest('signup', {
       method: 'POST',
       body: JSON.stringify({ email: email.value, username: username.value, password: password.value }),
     });
-    fillInnerHtml(messageSpan, messages[data['message']] + ' ' + email.value, 'green');
+    setMessage(messageSpan, messages[data['message']] + ' ' + email.value, 'green');
   } catch (err) {
-    if (messages[err.details?.['error']]) {
-      fillInnerHtml(messageSpan, messages[err.details['error']], 'red');
-    }
-    return;
+    const key = err.details?.['error'];
+    setMessage(messageSpan, messages[key] ?? messages.ERROR, 'red');
+  }
+};
+
+const forgotPassword = async () => {
+  const { email, messageSpan } = forgotCredentials;
+  try {
+    const data = await apiRequest('password-forgot', {
+      method: 'POST',
+      body: JSON.stringify({ email: email.value }),
+    });
+    setMessage(messageSpan, messages[data['message']], 'green');
+  } catch (err) {
+    const key = err.details?.['error'];
+    setMessage(messageSpan, messages[key] ?? messages.ERROR, 'red');
   }
 };
 
@@ -59,6 +66,11 @@ const signupCredentials = {
   submit: document.querySelector('#signupForm'),
   messageSpan: document.querySelector('#signupForm .message'),
 };
+const forgotCredentials = {
+  email: document.querySelector('#forgotForm .mail'),
+  submit: document.querySelector('#forgotForm'),
+  messageSpan: document.querySelector('#forgotForm .message'),
+};
 
 loginCredentials.submit?.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -70,11 +82,30 @@ signupCredentials.submit?.addEventListener('submit', (e) => {
   signUp();
 });
 
-const query = Object.fromEntries(params.entries());
-try {
-  useSplashScreen();
-  if (query?.[NOT_CONNECTED] == 'true') await fetchMe();
-  window.location.href = '/home';
-} catch {
-  console.log(query)
-}
+forgotCredentials.submit?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  forgotPassword();
+});
+
+document.querySelector('#forgotToggle')?.addEventListener('click', () => {
+  document.querySelector('#forgotWrap').classList.toggle('hidden');
+});
+
+const showGlobalMessage = () => {
+  const globalMessage = document.querySelector('#global-message');
+  const verification = params.get('verification');
+  if (verification === 'success') setMessage(globalMessage, messages.VERIFICATION_SUCCESS, 'green');
+  else if (verification === 'failure') setMessage(globalMessage, messages.VERIFICATION_FAILURE, 'red');
+  else if (params.get('reset') === 'success') setMessage(globalMessage, messages.RESET_SUCCESS, 'green');
+};
+
+const redirectIfLogged = async () => {
+  try {
+    await fetchMe();
+    window.location.replace('/home');
+  } catch {
+    showGlobalMessage();
+  }
+};
+
+redirectIfLogged();

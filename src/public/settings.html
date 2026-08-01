@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/output.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+
+    <title>Camagru | Settings</title>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <header
+      class="flex flex-row justify-between items-center sticky top-0 z-10 h-30 md:h-auto"
+      style="background-color: #1b2132"
+    >
+      <a href="/home"><img src="./img/logo.png" class="relative w-20 left-2 hidden md:block" /></a>
+      <nav class="absolute md:static left-1/2 -translate-x-1/2 md:translate-none flex gap-5 md:gap-10 mr-10 md:mr-0">
+        <button class="ul-btn cameraBtn cursor-pointer" title="Editing">
+          <img src="./img/cam.svg" class="w-[50px] md:w-auto" />
+          <hr style="color: white" />
+        </button>
+        <button class="ul-btn galleryBtn cursor-pointer" title="Gallery">
+          <img src="./img/gallery.svg" class="w-[50px] md:w-auto" />
+          <hr style="color: white" />
+        </button>
+      </nav>
+      <div class="relative right-2.5 min-w-8 items-center flex flex-col md:flex md:flex-row md:gap-4 ml-auto md:ml-0">
+        <a id="username-span" href="/settings" title="Account settings" class="text-xs hover:underline"></a>
+        <button class="logoutButton gradient-btn-theme w-[50px] md:w-auto" title="Logout">
+          <img src="./img/logout.svg" />
+        </button>
+      </div>
+    </header>
+    <main class="flex-1 flex flex-col lg:flex-row justify-center items-center lg:items-start gap-10 py-10 px-4">
+      <div class="max-w-fit h-fit flex flex-col gap-2 bg-gray-900 p-12 border-2 border-gray-500 rounded-2xl">
+        <h2 class="relative -top-7 -left-7">Profile</h2>
+        <form id="profileForm">
+          <label
+            >username
+            <input class="username" type="text" autocomplete="username" required minlength="2" maxlength="22" />
+          </label>
+          <label
+            >email
+            <input class="mail" type="email" autocomplete="email" required />
+          </label>
+          <label class="flex-row! items-center gap-2">
+            <input class="notify w-4 h-4" type="checkbox" />
+            email me when my pictures get commented
+          </label>
+          <span class="message text-sm max-w-64"></span>
+          <button class="submit mt-2 gradient-btn"><span>save profile</span></button>
+        </form>
+      </div>
+      <div class="max-w-fit h-fit flex flex-col gap-2 bg-gray-900 p-12 border-2 border-gray-500 rounded-2xl">
+        <h2 class="relative -top-7 -left-7">Password</h2>
+        <form id="passwordForm">
+          <label
+            >current password
+            <input class="currentPassword" type="password" autocomplete="current-password" required />
+          </label>
+          <label
+            >new password
+            <input class="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" />
+          </label>
+          <label
+            >confirm new password
+            <input class="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="72" />
+          </label>
+          <span class="message text-sm max-w-64"></span>
+          <button class="submit mt-2 gradient-btn"><span>change password</span></button>
+        </form>
+      </div>
+    </main>
+    <footer class="text-center text-sm text-gray-400 py-4">
+      <span>Camagru — a 42 web project</span>
+    </footer>
+    <script type="module" src="js/settings.js"></script>
+    <script type="module" src="js/fetchService/logout.js"></script>
+  </body>
+</html>

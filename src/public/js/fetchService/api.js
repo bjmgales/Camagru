@@ -1,10 +1,22 @@
-import { useSplashScreen } from '../global/splashScreen.js';
+let csrfToken = null;
+
+const getCsrf = async () => {
+  if (csrfToken) return csrfToken;
+  const response = await fetch('/api/csrf', { credentials: 'include' });
+  const data = await response.json();
+  csrfToken = data.csrf;
+  return csrfToken;
+};
 
 export async function apiRequest(endpoint, options = {}) {
+  const method = (options.method ?? 'GET').toUpperCase();
+  const headers = { 'Content-Type': 'application/json', ...(options.headers ?? {}) };
+  if (method !== 'GET') headers['X-CSRF-Token'] = await getCsrf();
+
   const response = await fetch(`/api/${endpoint}`, {
-    headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
     ...options,
+    headers,
   });
 
   const data = await response.json();
@@ -17,14 +29,12 @@ export async function apiRequest(endpoint, options = {}) {
 }
 
 export const checkUser = async () => {
-  useSplashScreen(2000);
   try {
-    const data = await apiRequest('me');
-    if (window.location.href == 'http://localhost:8080/') window.location.href = '/home';
-    console.log(window.location.href);
+    await apiRequest('me');
+    if (window.location.pathname === '/') window.location.replace('/home');
     return true;
-  } catch (err) {
-    window.location.href = '/login?not-connected=true';
+  } catch {
+    window.location.replace('/login?not-connected=true');
     return false;
   }
 };
