@@ -1,9 +1,12 @@
 <?php
 
+// Expected (client-side) errors are answered with a 200 status: browsers log every
+// 4xx response in the console, and the subject forbids any console output.
+// The real status is still sent in the payload.
 function error_response($code, $message)
 {
-    http_response_code($code);
-    echo json_encode(['error' => $message]);
+    http_response_code($code >= 500 ? $code : 200);
+    echo json_encode(['error' => $message, 'status' => $code]);
 }
 
 function success_response($payload)

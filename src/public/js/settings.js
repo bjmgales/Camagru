@@ -1,3 +1,4 @@
+import { PASSWORD_REGEXP, USERNAME_REGEXP } from './const/const.js';
 import { messages } from './const/message.js';
 import { apiRequest } from './fetchService/api.js';
 import { setMessage } from './utils.js';
@@ -32,6 +33,10 @@ const loadSettings = async () => {
 
 profile.form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!USERNAME_REGEXP.test(profile.username.value)) {
+    setMessage(profile.messageSpan, messages.USERNAME_INVALID, 'red');
+    return;
+  }
   try {
     const data = await apiRequest('settings', {
       method: 'POST',
@@ -53,6 +58,10 @@ password.form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (password.next.value !== password.confirm.value) {
     setMessage(password.messageSpan, messages.PASSWORD_MISMATCH, 'red');
+    return;
+  }
+  if (!PASSWORD_REGEXP.test(password.next.value)) {
+    setMessage(password.messageSpan, messages.PASSWORD_INVALID, 'red');
     return;
   }
   try {

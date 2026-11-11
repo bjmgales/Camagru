@@ -9,5 +9,5 @@ if (isset($_SESSION[USER_ID])) {
         'csrf' => csrf_token()
     ]);
 } else {
-    error_response(401, NOT_AUTHENTICATED);
+    success_response([AUTHENTICATED => false]);
 }

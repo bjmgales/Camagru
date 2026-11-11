@@ -74,6 +74,8 @@
     const GALLERY_PAGE_SIZE = 6;
     const MAX_COMMENT_LENGTH = 500;
     const MAX_IMAGE_BYTES = 8388608; // 8 MB
+    const MAX_IMAGE_SIDE = 4096; // px, keeps GD under the memory limit
+    const MAX_OVERLAYS = 10;
 
 ################ ENV #####################
 

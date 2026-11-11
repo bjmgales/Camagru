@@ -9,7 +9,9 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd pdo pdo_mysql
 
-RUN a2enmod rewrite
+RUN a2enmod rewrite \
+    && echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf \
+    && a2enconf servername
 
 # enables url rewriting "login.html" => "login"
 COPY docker/backend/apache.conf /etc/apache2/sites-available/000-default.conf

@@ -20,9 +20,17 @@ function decode_base_image(string $dataUrl): ?GdImage
     if ($info === false || !in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG])) {
         return null;
     }
+    if ($info[0] > MAX_IMAGE_SIDE || $info[1] > MAX_IMAGE_SIDE) {
+        return null;
+    }
 
     $image = @imagecreatefromstring($binary);
-    return $image === false ? null : $image;
+    if ($image === false) {
+        return null;
+    }
+    // Palette PNGs would garble the overlay colors once composed.
+    imagepalettetotruecolor($image);
+    return $image;
 }
 
 /**

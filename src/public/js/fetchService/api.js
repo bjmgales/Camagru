@@ -1,3 +1,5 @@
+import { AUTHENTICATED } from '../const/const.js';
+
 let csrfToken = null;
 
 const getCsrf = async () => {
@@ -20,8 +22,9 @@ export async function apiRequest(endpoint, options = {}) {
   });
 
   const data = await response.json();
-  if (!response.ok) {
-    const err = new Error(`API error: ${response.status}`);
+  // Client errors come back as 200 + { error, status } (see error_response in utils.php).
+  if (!response.ok || data.error) {
+    const err = new Error(`API error: ${data.status ?? response.status}`);
     err.details = data;
     throw err;
   }
@@ -30,7 +33,7 @@ export async function apiRequest(endpoint, options = {}) {
 
 export const checkUser = async () => {
   try {
-    await apiRequest('me');
+    await fetchMe();
     if (window.location.pathname === '/') window.location.replace('/home');
     return true;
   } catch {
@@ -41,5 +44,6 @@ export const checkUser = async () => {
 
 export const fetchMe = async () => {
   const data = await apiRequest('me');
+  if (!data[AUTHENTICATED]) throw new Error('not authenticated');
   return data;
 };

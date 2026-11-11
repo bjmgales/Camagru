@@ -1,4 +1,4 @@
-import { SUCCESS } from './const/const.js';
+import { PASSWORD_REGEXP, SUCCESS, USERNAME_REGEXP } from './const/const.js';
 import { messages } from './const/message.js';
 import { apiRequest, fetchMe } from './fetchService/api.js';
 import { setMessage } from './utils.js';
@@ -23,6 +23,14 @@ const signUp = async () => {
   const { email, password, messageSpan, username, confirmPassword } = signupCredentials;
   if (password?.value != confirmPassword?.value) {
     setMessage(messageSpan, messages['PASSWORD_MISMATCH'], 'red');
+    return;
+  }
+  if (!USERNAME_REGEXP.test(username.value)) {
+    setMessage(messageSpan, messages.USERNAME_INVALID, 'red');
+    return;
+  }
+  if (!PASSWORD_REGEXP.test(password.value)) {
+    setMessage(messageSpan, messages.PASSWORD_INVALID, 'red');
     return;
   }
 
@@ -97,6 +105,7 @@ const showGlobalMessage = () => {
   if (verification === 'success') setMessage(globalMessage, messages.VERIFICATION_SUCCESS, 'green');
   else if (verification === 'failure') setMessage(globalMessage, messages.VERIFICATION_FAILURE, 'red');
   else if (params.get('reset') === 'success') setMessage(globalMessage, messages.RESET_SUCCESS, 'green');
+  else if (params.has('not-connected')) setMessage(globalMessage, messages.LOGIN_REQUIRED, 'orange');
 };
 
 const redirectIfLogged = async () => {

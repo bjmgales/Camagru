@@ -11,6 +11,7 @@
     --color-gray-400: oklch(70.7% 0.022 261.325);
     --color-gray-500: oklch(55.1% 0.027 264.364);
     --color-gray-600: oklch(44.6% 0.03 256.802);
+    --color-gray-700: oklch(37.3% 0.034 259.733);
     --color-gray-800: oklch(27.8% 0.033 256.848);
     --color-gray-900: oklch(21% 0.034 264.665);
     --color-black: #000;
@@ -27,6 +28,7 @@
     --radius-sm: 0.25rem;
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -189,6 +191,9 @@
   .absolute {
     position: absolute;
   }
+  .fixed {
+    position: fixed;
+  }
   .relative {
     position: relative;
   }
@@ -255,9 +260,6 @@
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
   }
-  .mt-\[10px\] {
-    margin-top: 10px;
-  }
   .mt-auto {
     margin-top: auto;
   }
@@ -266,6 +268,9 @@
   }
   .ml-auto {
     margin-left: auto;
+  }
+  .block {
+    display: block;
   }
   .flex {
     display: flex;
@@ -341,6 +346,9 @@
   }
   .max-w-\[500px\] {
     max-width: 500px;
+  }
+  .max-w-\[640px\] {
+    max-width: 640px;
   }
   .max-w-\[1400px\] {
     max-width: 1400px;
@@ -427,11 +435,17 @@
   .gap-y-\[10px\] {
     row-gap: 10px;
   }
+  .gap-y-\[14px\] {
+    row-gap: 14px;
+  }
   .gap-y-\[20px\] {
     row-gap: 20px;
   }
   .gap-y-\[30px\] {
     row-gap: 30px;
+  }
+  .overflow-hidden {
+    overflow: hidden;
   }
   .overflow-x-auto {
     overflow-x: auto;
@@ -447,6 +461,9 @@
   }
   .rounded-md {
     border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
   }
   .border {
     border-style: var(--tw-border-style);
@@ -469,20 +486,17 @@
   .border-gray-600 {
     border-color: var(--color-gray-600);
   }
+  .border-gray-700 {
+    border-color: var(--color-gray-700);
+  }
   .bg-gray-800 {
     background-color: var(--color-gray-800);
   }
   .bg-gray-900 {
     background-color: var(--color-gray-900);
   }
-  .bg-transparent\! {
-    background-color: transparent !important;
-  }
   .object-contain {
     object-fit: contain;
-  }
-  .p-0\! {
-    padding: calc(var(--spacing) * 0) !important;
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
@@ -492,6 +506,12 @@
   }
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
@@ -540,6 +560,11 @@
   }
   .underline {
     text-decoration-line: underline;
+  }
+  .empty\:hidden {
+    &:empty {
+      display: none;
+    }
   }
   .hover\:text-white {
     &:hover {

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/img/logo.png" />
     <link rel="stylesheet" href="/css/output.css" />
     <link rel="stylesheet" href="/css/app.css" />
     <script type="module" src="js/init.js"></script>
@@ -35,12 +36,19 @@
     <main class="flex-1 flex flex-col lg:flex-row justify-center items-center lg:items-start gap-[20px] py-8 px-4">
       <section class="flex flex-col items-center gap-y-[20px] w-full lg:w-auto min-w-0">
         <div class="flex flex-col md:flex-row items-center md:items-start gap-[20px] w-full justify-center">
-          <div id="webcam-container" class="gap-y-[10px] flex-col items-center hidden bordered">
-            <div id="webcam-div" class="relative">
-              <video id="video-element" autoplay="true" playsinline="true"></video>
-              <img id="overlay-preview" class="absolute inset-0 w-full h-full object-contain pointer-events-none hidden" />
+          <div id="webcam-container" class="gap-y-[14px] flex-col items-center hidden w-full max-w-[640px]">
+            <div class="bordered w-full">
+              <div>
+                <div id="webcam-div" class="relative overflow-hidden rounded-md">
+                  <video id="video-element" class="block w-full" autoplay="true" playsinline="true"></video>
+                  <div id="overlay-preview" class="absolute inset-0 pointer-events-none"></div>
+                </div>
+              </div>
             </div>
-            <div class="flex items-center justify-center gap-x-[20px]">
+            <div
+              class="flex items-center justify-center gap-x-[20px] px-6 py-3 rounded-xl "
+              style="background-color: #0d1119"
+            >
               <button class="hover:opacity-80 active:opacity-100 disabled:opacity-30" id="take-snapshot" disabled>
                 <img src="./img/cam2.svg" class="w-[50px]" />
               </button>
@@ -49,8 +57,8 @@
                 <img src="./img/upload.svg" class="w-[40px]" />
               </button>
             </div>
-            <span id="capture-hint" class="text-xs text-center" style="color: gray"
-              >Select an overlay to enable capture &amp; upload.</span
+            <span id="capture-hint" class="text-xs text-center empty:hidden" style="color: gray"
+              >Select one or more overlays to enable capture &amp; upload.</span
             >
           </div>
           <div
@@ -77,17 +85,25 @@
           </div>
           <div
             id="snapshot-container"
-            class="gap-y-[10px] flex-col items-center hidden w-full max-w-[500px] justify-center bordered"
+            class="gap-y-[14px] flex-col items-center hidden w-full max-w-[640px] justify-center"
           >
-            <div id="snapshot-preview" class="relative flex flex-col justify-center items-center"></div>
-            <div id="picture-decision" class="flex gap-x-[20px] mt-[10px] bg-transparent! items-center justify-center">
+            <div class="bordered w-full">
+              <div>
+                <div id="snapshot-preview" class="relative overflow-hidden rounded-md"></div>
+              </div>
+            </div>
+            <div
+              id="picture-decision"
+              class="flex gap-x-[20px] items-center justify-center px-6 py-3 rounded-xl"
+              style="background-color: #0d1119"
+            >
               <button id="delete-picture" title="Discard"><img src="./img/cross.svg" /></button>
               <div class="h-[30px] border-l border-gray-300"></div>
               <button id="keep-picture" title="Save" class="disabled:opacity-30" disabled>
                 <img src="./img/check.svg" />
               </button>
             </div>
-            <span id="save-message" class="text-xs text-center bg-transparent! p-0!"></span>
+            <span id="save-message" class="text-xs text-center empty:hidden"></span>
           </div>
         </div>
         <div class="bordered w-full">

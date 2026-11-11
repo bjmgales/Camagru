@@ -5,6 +5,10 @@ require_once __DIR__ . '/utils/sql_queries.php';
 require_once __DIR__ . '/utils/utils.php';
 require_once __DIR__ . '/config/config.php';
 
+set_exception_handler(function (Throwable $e) {
+    error_response(500, SERVER_ERROR);
+});
+
 function getPDO(): PDO
 {
     static $pdo = null;

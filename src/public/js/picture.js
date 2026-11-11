@@ -1,6 +1,6 @@
 import { messages } from './const/message.js';
 import { apiRequest } from './fetchService/api.js';
-import { getSelectedOverlay } from './overlays.js';
+import { getSelectedOverlays } from './overlays.js';
 import { getCamAccess } from './permission/permission.js';
 import { addThumbnail } from './thumbnails.js';
 import { setMessage } from './utils.js';
@@ -24,13 +24,38 @@ const uploadHint = document.querySelector('#upload-hint');
 let pendingImage = null;
 let saving = false;
 
-const onOverlaySelected = (overlay) => {
-  takePictureBtn.disabled = false;
-  uploadAltBtn.disabled = false;
-  uploadHint.textContent = '';
-  document.querySelector('#capture-hint').textContent = '';
-  overlayPreview.src = overlay.file_path;
-  overlayPreview.classList.remove('hidden');
+const renderOverlays = (container, overlays) => {
+  for (const overlay of overlays) {
+    const overlayImage = new Image();
+    overlayImage.src = overlay.file_path;
+    overlayImage.className = 'absolute inset-0 w-full h-full object-contain pointer-events-none';
+    container.appendChild(overlayImage);
+  }
+};
+
+const renderSnapshot = () => {
+  snapshotPreview.textContent = '';
+  const picture = new Image();
+  picture.src = pendingImage;
+  picture.className = 'block w-full';
+  snapshotPreview.appendChild(picture);
+  renderOverlays(snapshotPreview, getSelectedOverlays());
+};
+
+const onOverlaysChanged = (overlays) => {
+  const hasOverlay = overlays.length > 0;
+  takePictureBtn.disabled = !hasOverlay;
+  uploadAltBtn.disabled = !hasOverlay;
+  uploadHint.textContent = hasOverlay ? '' : 'Select an overlay first.';
+  document.querySelector('#capture-hint').textContent = hasOverlay
+    ? ''
+    : 'Select one or more overlays to enable capture & upload.';
+  overlayPreview.textContent = '';
+  renderOverlays(overlayPreview, overlays);
+  if (pendingImage) {
+    renderSnapshot();
+    keepPicture.disabled = !hasOverlay || saving;
+  }
 };
 
 const backToCapture = () => {
@@ -43,21 +68,8 @@ const backToCapture = () => {
 };
 
 const showPreview = (dataUrl) => {
-  const overlay = getSelectedOverlay();
   pendingImage = dataUrl;
-
-  snapshotPreview.textContent = '';
-  const picture = new Image();
-  picture.src = dataUrl;
-  picture.className = 'w-full rounded-md';
-  snapshotPreview.appendChild(picture);
-
-  if (overlay) {
-    const overlayImage = new Image();
-    overlayImage.src = overlay.file_path;
-    overlayImage.className = 'absolute inset-0 w-full h-full object-contain pointer-events-none';
-    snapshotPreview.appendChild(overlayImage);
-  }
+  renderSnapshot();
 
   webcamContainer.style.display = 'none';
   uploadContainer.style.display = 'none';
@@ -66,7 +78,7 @@ const showPreview = (dataUrl) => {
 };
 
 const snapshotClick = () => {
-  if (!getSelectedOverlay()) return;
+  if (!getSelectedOverlays().length) return;
   const audio = new Audio('../sounds/picture.mp3');
   audio.play().catch(() => {});
 
@@ -83,7 +95,7 @@ const snapshotClick = () => {
 const onFileSelected = (event) => {
   const file = event.target.files[0];
   input.value = '';
-  if (!file || !getSelectedOverlay()) return;
+  if (!file || !getSelectedOverlays().length) return;
   if (!['image/png', 'image/jpeg'].includes(file.type) || file.size > MAX_UPLOAD_BYTES) {
     setMessage(uploadHint, messages.INVALID_IMAGE, 'red');
     return;
@@ -94,14 +106,14 @@ const onFileSelected = (event) => {
 };
 
 const onKeepPicture = async () => {
-  const overlay = getSelectedOverlay();
-  if (!pendingImage || !overlay || saving) return;
+  const overlays = getSelectedOverlays();
+  if (!pendingImage || !overlays.length || saving) return;
   saving = true;
   keepPicture.disabled = true;
   try {
     const data = await apiRequest('pictures', {
       method: 'POST',
-      body: JSON.stringify({ overlay_id: overlay.id, image: pendingImage }),
+      body: JSON.stringify({ overlay_ids: overlays.map((overlay) => overlay.id), image: pendingImage }),
     });
     addThumbnail(data.picture);
     backToCapture();
@@ -113,9 +125,9 @@ const onKeepPicture = async () => {
   saving = false;
 };
 
-document.addEventListener('overlay-selected', (event) => onOverlaySelected(event.detail));
+document.addEventListener('overlays-changed', (event) => onOverlaysChanged(event.detail));
 takePictureBtn.addEventListener('click', snapshotClick);
-uploadDiv.addEventListener('click', () => getSelectedOverlay() && input.click());
+uploadDiv.addEventListener('click', () => getSelectedOverlays().length && input.click());
 uploadAltBtn.addEventListener('click', () => input.click());
 input.addEventListener('change', onFileSelected);
 keepPicture.addEventListener('click', onKeepPicture);

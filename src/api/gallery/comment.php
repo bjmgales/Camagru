@@ -37,8 +37,8 @@ $author = $authors[0];
 
 sql_insert(COMMENTS_TABLE, [USER_ID => $userId, IMAGE_ID => $imageId, CONTENT => $content]);
 
-// Notify the image's author by email, unless they opted out or commented themselves.
-if ($author[NOTIFY_ON_COMMENT] && (int) $author[ID] !== $userId) {
+// Notify the image's author by email, unless they opted out.
+if ($author[NOTIFY_ON_COMMENT]) {
     send_comment_notification($author[USERNAME], $author[EMAIL], $_SESSION[USERNAME]);
 }
 

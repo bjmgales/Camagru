@@ -70,6 +70,6 @@ DO
 
 -- ---------------------- TEMPLATES -----------------------
 INSERT INTO overlays (file_path, is_default) VALUES
-('/uploads/overlays/defaults/elie.png', 1),
-('/uploads/overlays/defaults/franck.png', 1),
-('/uploads/overlays/defaults/manu.png', 1);
+('/uploads/overlays/defaults/christmas.png', 1),
+('/uploads/overlays/defaults/lego.png', 1),
+('/uploads/overlays/defaults/wanted.png', 1);

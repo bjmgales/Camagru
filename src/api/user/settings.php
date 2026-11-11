@@ -35,7 +35,7 @@ if (array_key_exists('username', $data) && $data['username'] !== $current[USERNA
         error_response(422, USERNAME_INVALID);
         exit;
     }
-    if (sql_exists(USER_TABLE, [USERNAME => $username])) {
+    if (sql_exists(USER_TABLE, [USERNAME => $username], 'OR', 'AND id != ' . $userId)) {
         error_response(409, DUPLICATE_USER);
         exit;
     }
@@ -48,7 +48,7 @@ if (array_key_exists('email', $data) && $data['email'] !== $current[EMAIL]) {
         error_response(422, EMAIL_INVALID);
         exit;
     }
-    if (sql_exists(USER_TABLE, [EMAIL => $email])) {
+    if (sql_exists(USER_TABLE, [EMAIL => $email], 'OR', 'AND id != ' . $userId)) {
         error_response(409, DUPLICATE_USER);
         exit;
     }

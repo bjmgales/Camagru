@@ -22,8 +22,9 @@ export const messages = {
   RESET_SUCCESS: '✅ Your password has been updated! Please login.',
   SETTINGS_SAVED: '✅ Your settings have been saved.',
   COMMENT_INVALID: 'Comments must be between 1 and 500 characters.',
-  INVALID_IMAGE: 'This image could not be processed. Please use a PNG or JPEG under 8 MB.',
+  INVALID_IMAGE: 'This image could not be processed. Please use a PNG or JPEG under 8 MB and 4096×4096 px.',
   INVALID_OVERLAY: 'Please select a valid overlay.',
   SERVER_ERROR: 'Something went wrong on our side. Please try again.',
   NOT_AUTHENTICATED: 'Please login first.',
+  LOGIN_REQUIRED: 'Please login to access to Camagru.',
 };

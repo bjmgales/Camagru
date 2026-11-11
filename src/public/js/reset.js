@@ -1,3 +1,4 @@
+import { PASSWORD_REGEXP } from './const/const.js';
 import { messages } from './const/message.js';
 import { apiRequest } from './fetchService/api.js';
 import { setMessage } from './utils.js';
@@ -14,6 +15,10 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (password.value !== confirmPassword.value) {
     setMessage(messageSpan, messages.PASSWORD_MISMATCH, 'red');
+    return;
+  }
+  if (!PASSWORD_REGEXP.test(password.value)) {
+    setMessage(messageSpan, messages.PASSWORD_INVALID, 'red');
     return;
   }
   try {

@@ -1,7 +1,7 @@
 import { apiRequest } from './api.js';
 
 const logout = async () => {
-  await apiRequest('logout');
+  await apiRequest('logout', { method: 'POST' });
   window.location.href = '/login';
 };
 

@@ -2,15 +2,18 @@ import { apiRequest } from './fetchService/api.js';
 
 const overlayDiv = document.querySelector('#overlay-gallery');
 
-let selectedOverlay = null;
+// Overlays are stacked in the order they were picked.
+let selectedOverlays = [];
 
-export const getSelectedOverlay = () => selectedOverlay;
+export const getSelectedOverlays = () => selectedOverlays;
 
-const selectOverlay = (overlay, card) => {
-  selectedOverlay = overlay;
-  overlayDiv.querySelectorAll('div').forEach((elem) => (elem.style.borderColor = 'gray'));
-  card.style.borderColor = '#00d67f';
-  document.dispatchEvent(new CustomEvent('overlay-selected', { detail: overlay }));
+const toggleOverlay = (overlay, card) => {
+  const alreadySelected = selectedOverlays.some((elem) => elem.id === overlay.id);
+  selectedOverlays = alreadySelected
+    ? selectedOverlays.filter((elem) => elem.id !== overlay.id)
+    : [...selectedOverlays, overlay];
+  card.style.borderColor = alreadySelected ? 'gray' : '#00d67f';
+  document.dispatchEvent(new CustomEvent('overlays-changed', { detail: selectedOverlays }));
 };
 
 export const fetchOverlays = async () => {
@@ -19,6 +22,7 @@ export const fetchOverlays = async () => {
   for (const overlay of data.overlays) {
     const card = document.createElement('div');
     card.classList.add('border-2', 'rounded-lg', 'cursor-pointer', 'shrink-0');
+    card.title = 'Click to add / remove this overlay';
 
     const image = new Image();
     image.src = overlay.file_path;
@@ -30,7 +34,7 @@ export const fetchOverlays = async () => {
     card.style.backgroundColor = '#1C2132';
     card.style.borderColor = 'gray';
     card.append(image);
-    card.addEventListener('click', () => selectOverlay(overlay, card));
+    card.addEventListener('click', () => toggleOverlay(overlay, card));
     overlayDiv.append(card);
   }
 };

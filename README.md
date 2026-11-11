@@ -17,21 +17,24 @@ Stack: **PHP 8 (standard library only) + Apache + MariaDB**, front in **vanilla 
 2. Start everything:
 
 ```sh
-docker compose up --build
+make            # = docker compose up -d --build
 ```
+
+Other rules: `make down`, `make logs`, `make db` (MariaDB shell), `make clean` (drops the DB volume),
+`make fclean` (also removes images and uploaded pictures), `make re`.
 
 The app is served on http://localhost:8080.
 
 > The database schema (`sql/init.sql`) only runs when the DB volume is created.
-> After changing it, reset with `docker compose down -v`.
+> After changing it, reset with `make clean`.
 
 ## Features
 
 - Sign up with email verification link, login by username **or** email, logout from any page.
 - Password reset by email.
 - Profile settings: change username, email, password, and comment-notification preference.
-- Editing page (auth only): webcam preview with live overlay preview, capture disabled until
-  an overlay is selected, upload fallback (PNG/JPEG), server-side composition, thumbnails
+- Editing page (auth only): webcam preview with live overlay preview, one or several overlays
+  stacked on the picture, capture disabled until at least one overlay is selected, upload fallback (PNG/JPEG), server-side composition, thumbnails
   of previous pictures with deletion (owner only).
 - Public gallery: paginated, ordered by creation date, likes and comments for connected
   users, email notification to the author on new comments (opt-out in settings).

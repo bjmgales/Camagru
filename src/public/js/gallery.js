@@ -152,7 +152,7 @@ const setupHeader = async () => {
     const logoutButton = document.querySelector('.logoutButton');
     logoutButton.style.display = '';
     logoutButton.addEventListener('click', async () => {
-      await apiRequest('logout');
+      await apiRequest('logout', { method: 'POST' });
       window.location.reload();
     });
   } catch {
