@@ -18,4 +18,7 @@ chown www-data:www-data /var/log/msmtp.log
 mkdir -p /var/www/html/public/uploads/pictures
 chown www-data:www-data /var/www/html/public/uploads/pictures
 
+# Fresh database only: create the demo accounts (credentials from .env).
+php /var/www/html/mock/seed.php
+
 exec apache2-foreground

@@ -20,7 +20,7 @@ function verify_user(string $token)
 
 
 $token = $_GET['token'] ?? NULL;
-if (!$token) {
+if (!is_string($token) || !$token) {
     header("Location: /login");
     exit;
 }

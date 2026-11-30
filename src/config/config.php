@@ -5,7 +5,6 @@
     ### TABLES
     const USER_TABLE = 'users';
     const IMAGES_TABLE = 'images';
-    const OVERLAYS_TABLE = 'overlays';
     const COMMENTS_TABLE = 'comments';
     const LIKES_TABLE = 'likes';
 
@@ -21,7 +20,6 @@
     const RESET_TOKEN_HASH = 'reset_token_hash';
     const RESET_TOKEN_EXPIRES_AT = 'reset_token_expires_at';
     const IS_VERIFIED = 'is_verified';
-    const IS_DEFAULT = 'is_default';
     const USER_ID = 'user_id';
     const FILE_PATH = 'file_path';
     const IMAGE_ID = 'image_id';
@@ -51,7 +49,6 @@
     const TOKEN_SENT = "TOKEN_SENT";
 
     ## LOGIN
-    const LOGIN_SUCCESS = "LOGIN_SUCCESS";
     const LOGIN_FAILURE = "LOGIN_FAILURE";
     const WRONG_PASSWORD = "WRONG_PASSWORD";
     const NOT_VERIFIED = "NOT_VERIFIED";

@@ -14,6 +14,9 @@ Stack: **PHP 8 (standard library only) + Apache + MariaDB**, front in **vanilla 
    - `GMAIL_USER` / `GMAIL_PASS`: a Gmail address and an [app password](https://myaccount.google.com/apppasswords)
      used to send verification / reset / notification emails through SMTP (msmtp).
    - `APP_URL`: public URL of the app (default `http://localhost:8080`).
+   - `ALICE_*`, `BOB_*`, `CHARLIE_*` (`_USERNAME`, `_MAIL`, `_PASSWORD`): three verified demo accounts,
+     created with a few pictures, comments and likes when the database is empty (`src/mock/seed.php`).
+     Leave one of them empty to skip the demo data.
 2. Start everything:
 
 ```sh
@@ -33,8 +36,8 @@ The app is served on http://localhost:8080.
 - Sign up with email verification link, login by username **or** email, logout from any page.
 - Password reset by email.
 - Profile settings: change username, email, password, and comment-notification preference.
-- Editing page (auth only): webcam preview with live overlay preview, one or several overlays
-  stacked on the picture, capture disabled until at least one overlay is selected, upload fallback (PNG/JPEG), server-side composition, thumbnails
+- Editing page (auth only): webcam preview with live overlay preview, zero, one or several overlays
+  stacked on the picture, upload fallback (PNG/JPEG), server-side composition, thumbnails
   of previous pictures with deletion (owner only).
 - Public gallery: paginated, ordered by creation date, likes and comments for connected
   users, email notification to the author on new comments (opt-out in settings).

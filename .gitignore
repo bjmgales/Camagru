@@ -6,3 +6,4 @@ src/public/uploads/pictures/*
 .gitignore
 .serena
 .claude
+.vscode

@@ -15,14 +15,6 @@ function success_response($payload)
     echo json_encode($payload);
 }
 
-function sanitize_user_inputs(array|string $input)
-{
-    if (is_array(($input))) {
-        return array_map(fn($elem) => htmlspecialchars($elem, ENT_QUOTES, 'UTF-8'), $input);
-    }
-    return htmlspecialchars($input, ENT_QUOTES, "UTF-8");
-}
-
 function read_json_body(): array
 {
     $input = file_get_contents("php://input");

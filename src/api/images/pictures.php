@@ -26,8 +26,8 @@ if ($method === 'POST') {
         exit;
     }
 
-    // At least one overlay is required; they are stacked in the order received.
-    if (!$overlayIds || count($overlayIds) > MAX_OVERLAYS || count(array_unique($overlayIds)) !== count($overlayIds)) {
+    // Zero, one or several overlays, stacked in the order received.
+    if (count($overlayIds) > MAX_OVERLAYS || count(array_unique($overlayIds)) !== count($overlayIds)) {
         error_response(422, INVALID_OVERLAY);
         exit;
     }

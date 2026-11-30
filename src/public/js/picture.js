@@ -20,6 +20,7 @@ const takePictureBtn = document.querySelector('#take-snapshot');
 const uploadAltBtn = document.querySelector('#upload-alt');
 const uploadDiv = document.querySelector('#upload-div');
 const uploadHint = document.querySelector('#upload-hint');
+const captureHint = document.querySelector('#capture-hint');
 
 let pendingImage = null;
 let saving = false;
@@ -42,20 +43,16 @@ const renderSnapshot = () => {
   renderOverlays(snapshotPreview, getSelectedOverlays());
 };
 
+// Overlays are optional: a picture can be saved with zero, one or several of them.
 const onOverlaysChanged = (overlays) => {
-  const hasOverlay = overlays.length > 0;
-  takePictureBtn.disabled = !hasOverlay;
-  uploadAltBtn.disabled = !hasOverlay;
-  uploadHint.textContent = hasOverlay ? '' : 'Select an overlay first.';
-  document.querySelector('#capture-hint').textContent = hasOverlay
-    ? ''
-    : 'Select one or more overlays to enable capture & upload.';
   overlayPreview.textContent = '';
   renderOverlays(overlayPreview, overlays);
-  if (pendingImage) {
-    renderSnapshot();
-    keepPicture.disabled = !hasOverlay || saving;
-  }
+  if (pendingImage) renderSnapshot();
+};
+
+const showUploadError = (text) => {
+  setMessage(uploadHint, text, 'red');
+  setMessage(captureHint, text, 'red');
 };
 
 const backToCapture = () => {
@@ -78,7 +75,6 @@ const showPreview = (dataUrl) => {
 };
 
 const snapshotClick = () => {
-  if (!getSelectedOverlays().length) return;
   const audio = new Audio('../sounds/picture.mp3');
   audio.play().catch(() => {});
 
@@ -95,11 +91,12 @@ const snapshotClick = () => {
 const onFileSelected = (event) => {
   const file = event.target.files[0];
   input.value = '';
-  if (!file || !getSelectedOverlays().length) return;
+  if (!file) return;
   if (!['image/png', 'image/jpeg'].includes(file.type) || file.size > MAX_UPLOAD_BYTES) {
-    setMessage(uploadHint, messages.INVALID_IMAGE, 'red');
+    showUploadError(messages.INVALID_IMAGE);
     return;
   }
+  showUploadError('');
   const reader = new FileReader();
   reader.onload = () => showPreview(reader.result);
   reader.readAsDataURL(file);
@@ -107,7 +104,7 @@ const onFileSelected = (event) => {
 
 const onKeepPicture = async () => {
   const overlays = getSelectedOverlays();
-  if (!pendingImage || !overlays.length || saving) return;
+  if (!pendingImage || saving) return;
   saving = true;
   keepPicture.disabled = true;
   try {
@@ -127,7 +124,7 @@ const onKeepPicture = async () => {
 
 document.addEventListener('overlays-changed', (event) => onOverlaysChanged(event.detail));
 takePictureBtn.addEventListener('click', snapshotClick);
-uploadDiv.addEventListener('click', () => getSelectedOverlays().length && input.click());
+uploadDiv.addEventListener('click', () => input.click());
 uploadAltBtn.addEventListener('click', () => input.click());
 input.addEventListener('change', onFileSelected);
 keepPicture.addEventListener('click', onKeepPicture);
